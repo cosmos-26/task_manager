@@ -1,17 +1,15 @@
-require("dotenv").config();
-
+require("dotenv").config({ path: "./.env" });
+console.log("FULL ENV:", process.env);
 console.log("ENV DEBUG:", process.env.MONGO_URI);
 const express = require("express");
 const cors = require("cors");
-require("dotenv").config();
-
 const connectDB = require("./config/db");
 
 const app = express();
 app.use(express.json());
 app.use(cors());
 
-// 👇 THIS LINE MUST EXIST
+
 connectDB();
 const authRoute = require("./routes/auth");
 
@@ -22,7 +20,7 @@ app.use("/api/auth", authRoute);
 app.use("/api/tasks", require("./routes/task"));
 
 app.get("/", (req, res) => {
-  console.log("Root route hit"); // DEBUG
+  console.log("Root route hit"); 
   res.send("API Running");
 });
 
